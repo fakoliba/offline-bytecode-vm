@@ -6,7 +6,7 @@ This repository is a standalone Python project. It uses the Python standard libr
 
 ## Project goals
 
-- Lex and parse a deliberately small source language.
+- Lex and parse a deliberately source language.
 - Compile arithmetic, variables, comparisons, conditionals, loops, and function calls into bytecode.
 - Execute bytecode with stack frames and source-location-aware errors.
 - Support closures whose captured variables remain shared after the outer function returns.
