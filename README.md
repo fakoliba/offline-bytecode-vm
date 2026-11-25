@@ -1,6 +1,6 @@
 # Bytecode Compiler and Virtual Machine
 
-A small expression language compiled to bytecode and executed by a stack-based virtual machine, with control flow, functions, recursion, and shared closure captures.
+An expression language compiled to bytecode and executed by a stack-based virtual machine, with control flow, functions, recursion, and shared closure captures.
 
 This repository is a standalone Python project. It uses the Python standard library and is designed to work offline.
 
