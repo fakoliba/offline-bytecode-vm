@@ -1,0 +1,22 @@
+# Recursive and iterative Fibonacci.
+fn fib(n) {
+  if (n < 2) return n;
+  return fib(n - 1) + fib(n - 2);
+}
+
+fn fib_iter(n) {
+  let a = 0;
+  let b = 1;
+  for (let i = 0; i < n; i += 1) {
+    let t = a + b;
+    a = b;
+    b = t;
+  }
+  return a;
+}
+
+for (n in range(10)) {
+  assert(fib(n) == fib_iter(n), "fib mismatch");
+}
+print("fib(20) =", fib(20));
+print("fib_iter(90) =", fib_iter(90));

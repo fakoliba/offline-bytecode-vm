@@ -1,0 +1,20 @@
+# Sieve of Eratosthenes.
+fn primes(limit) {
+  let is_prime = [true] * (limit + 1);
+  is_prime[0] = false;
+  is_prime[1] = false;
+  let i = 2;
+  while (i * i <= limit) {
+    if (is_prime[i]) {
+      for (let j = i * i; j <= limit; j += i) is_prime[j] = false;
+    }
+    i += 1;
+  }
+  let out = [];
+  for (n in range(limit + 1)) if (is_prime[n]) push(out, n);
+  return out;
+}
+
+let ps = primes(100);
+print(len(ps), "primes below 100");
+print(join(ps, " "));

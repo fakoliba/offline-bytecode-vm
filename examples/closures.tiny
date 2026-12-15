@@ -1,0 +1,23 @@
+# Two closures from one factory share the captured variable.
+fn make_account(balance) {
+  fn deposit(amount) {
+    balance += amount;
+    return balance;
+  }
+  fn withdraw(amount) {
+    if (amount > balance) error("insufficient funds");
+    balance -= amount;
+    return balance;
+  }
+  return {"deposit": deposit, "withdraw": withdraw, "balance": fn() { return balance; }};
+}
+
+let acct = make_account(100);
+acct.deposit(50);
+acct.withdraw(30);
+print("balance:", acct.balance());
+
+# Each loop iteration of for-in gets a fresh variable.
+let fns = [];
+for (i in range(3)) push(fns, fn() { return i * 10; });
+print(map(fn(f) { return f(); }, fns));

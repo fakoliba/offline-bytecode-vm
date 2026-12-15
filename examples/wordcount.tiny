@@ -1,0 +1,8 @@
+# Count words with a map and print them sorted by frequency.
+let text = "the quick brown fox jumps over the lazy dog the fox";
+let counts = {};
+for (w in split(text, " ")) {
+  counts[w] = get(counts, w, 0) + 1;
+}
+let words = sort(keys(counts), fn(w) { return -counts[w] * 1000 + ord(w[0]); });
+for (w in words) print(format("{}: {}", w, counts[w]));

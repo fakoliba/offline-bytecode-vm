@@ -1,0 +1,21 @@
+; Hand-written assembly: prints 49.
+.func "<script>" 0
+  .line 1
+  CLOSURE @"square"
+  DEFINE_GLOBAL square
+  .line 2
+  GET_GLOBAL square
+  CONST 7
+  CALL 1
+  PRINT 1
+  NIL
+  RETURN
+.end
+
+.func "square" 1
+  .line 1
+  GET_LOCAL 1
+  GET_LOCAL 1
+  MUL
+  RETURN
+.end
